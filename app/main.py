@@ -22,6 +22,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/health":
             payload = json.dumps({"status": "ok"}, ensure_ascii=False).encode("utf-8")
             self.send_body(200, payload, "application/json; charset=utf-8")
+        elif path == "/version":
+            self.send_body(200, b'{"version":"1.0"}', "application/json; charset=utf-8")
         elif path == "/api/services":
             payload = DATA_FILE.read_bytes()
             self.send_body(200, payload, "application/json; charset=utf-8")
@@ -32,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
             page = (f"<!doctype html><html lang='ru'><meta charset='utf-8'>"
                     f"<title>{safe_title}</title><h1>{safe_title}</h1>"
                     "<p>Доступные API: <a href='/api/services'>/api/services</a>, "
-                    "<a href='/health'>/health</a>.</p></html>")
+                    "<a href='/health'>/health</a>.</p><p>Version 1.0</p></html>")
             self.send_body(200, page.encode("utf-8"), "text/html; charset=utf-8")
         else:
             self.send_body(404, b'{"error":"not found"}', "application/json; charset=utf-8")

@@ -28,6 +28,11 @@ class AppTests(unittest.TestCase):
             self.assertEqual(200, r.status)
             self.assertEqual("ok", json.load(r)["status"])
 
+    def test_version(self):
+        with urlopen(self.base + "/version") as r:
+            self.assertEqual(200, r.status)
+            self.assertEqual("1.0", json.load(r)["version"])
+
     def test_catalog(self):
         with urlopen(self.base + "/api/services") as r:
             models = {item["model"] for item in json.load(r)["services"]}

@@ -197,3 +197,29 @@ sudo docker start cloud-catalog-docker
 защищённый механизм передачи. Изменение Dockerfile требует новой сборки и нового
 контейнера; `docker restart` существующего контейнера не обновляет образ.
 Подробности: [контейнеризация](docs/docker.md).
+
+
+## Лабораторные работы 9-15
+
+Версия приложения: 1.0. GET /version возвращает {"version":"1.0"}. Сохранён исходный HTTP-сервер Python, проверки адаптированы к нему вместо Flask.
+
+### Настройка облачного хранилища
+
+Создайте учебный bucket в S3-совместимом хранилище. Локально скопируйте .env.example в .env и заполните STORAGE_ENDPOINT, STORAGE_BUCKET, STORAGE_ACCESS_KEY, STORAGE_SECRET_KEY, STORAGE_REGION. Установите зависимости: python -m pip install -r requirements-storage.txt. Запустите python -m app.storage_demo. Программа загружает uploads/test.txt, получает файл обратно и сравнивает байты. Не публикуйте .env, ключи и пароли. Проверяйте git status и git check-ignore .env.
+
+### Автоматические проверки
+
+Установка: python -m pip install -r requirements-dev.txt. Локально: python -m ruff check app tests и python -m pytest -q. Workflow [ci.yml](.github/workflows/ci.yml) запускается при push, pull_request и вручную.
+[docker-build.yml](.github/workflows/docker-build.yml) собирает образ Buildx без публикации, проверяет docker image inspect и /health. Некорректная инструкция COPY приводит к сбою сборки, исправление - вернуть правильный путь.
+
+### Развёртывание
+
+[deploy.yml](.github/workflows/deploy.yml) предназначен для доступной по SSH учебной ВМ. Нужны DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY и DEPLOY_KNOWN_HOSTS в Actions Secrets. На main выполняются тесты, передача файлов и docker compose up -d --build. Порт 5050 привязан к loopback. Проверка через SSH-туннель: ssh -N -L 5050:127.0.0.1:5050 USER@SERVER. Pull Request не развёртывается.
+
+### Kubernetes и IaC
+
+k8s/ содержит Deployment с тремя репликами, health probes и ClusterIP Service (80 → 8000). Контейнер использует PORT=8000. [k8s-ci.yml](.github/workflows/k8s-ci.yml) создаёт временный kind и проверяет /health и /version. infra/ описывает локальный файл Terraform с параметрами project_name, environment, replicas, owner. Команды: terraform fmt, init, validate, plan, apply, destroy (из infra/). State и generated/ не публикуются. Lock-файл создаётся terraform init и фиксируется после реального выполнения.
+
+### Итоговый pipeline
+
+[final-ci.yml](.github/workflows/final-ci.yml): unit-tests и iac-check → k8s-smoke. Сначала проверяются исходники и Terraform, затем собирается образ и запускается временный кластер. Постоянный облачный сервер не создаётся. Smoke test подтверждает готовность маршрутов, но не нагрузочную устойчивость. История запусков: [Actions](https://github.com/DaniellFierro/cloud-team-project/actions).

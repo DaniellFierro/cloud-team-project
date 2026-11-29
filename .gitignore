@@ -10,3 +10,10 @@ __pycache__/
 .vscode/
 .DS_Store
 .github/workflows/tests.yml
+
+*.pem
+*.key
+known_hosts.lab12
+uploads/downloaded_test.txt
+.pytest_cache/
+.ruff_cache/
