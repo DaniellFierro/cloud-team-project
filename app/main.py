@@ -1,9 +1,9 @@
 """Минимальный HTTP-проект для учебных работ по облачным технологиям."""
+import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-import json
-import os
 
 DATA_FILE = Path(__file__).with_name("services.json")
 
