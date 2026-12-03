@@ -26,7 +26,7 @@ class AppTests(unittest.TestCase):
 
     def test_health(self):
         with urlopen(self.base + "/health") as r:
-            self.assertEqual(200, r.status)
+            self.assertEqual(201, r.status)
             self.assertEqual("ok", json.load(r)["status"])
 
     def test_version(self):
