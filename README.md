@@ -201,7 +201,7 @@ sudo docker start cloud-catalog-docker
 
 ## Лабораторные работы 9-15
 
-Версия приложения: 1.0. GET /version возвращает {"version":"1.0"}. Каталог работает на Flask. HTTP-тесты обращаются к реальному локальному серверу.
+Версия API: 1.0. Версия главной страницы: 1.1. GET /version возвращает {"version":"1.0"}. Каталог работает на Flask. HTTP-тесты обращаются к реальному локальному серверу.
 
 ### Настройка облачного хранилища
 
@@ -222,4 +222,4 @@ k8s/ содержит Deployment с тремя репликами, health probes
 
 ### Итоговый pipeline
 
-[final-ci.yml](.github/workflows/final-ci.yml): unit-tests и iac-check → k8s-smoke. Сначала проверяются исходники и Terraform, затем собирается образ и запускается временный кластер. Постоянный облачный сервер не создаётся. Smoke test подтверждает готовность маршрутов, но не нагрузочную устойчивость. [Успешный прогон с тремя job](https://github.com/DaniellFierro/cloud-team-project/actions/runs/47337422293). История запусков: [Actions](https://github.com/DaniellFierro/cloud-team-project/actions).
+[final-ci.yml](.github/workflows/final-ci.yml): unit-tests и iac-check → k8s-smoke. Сначала проверяются исходники и Terraform, затем собирается образ и запускается временный кластер. Постоянный облачный сервер не создаётся. Smoke test подтверждает готовность маршрутов, но не нагрузочную устойчивость. [Успешный прогон с тремя job](https://github.com/DaniellFierro/cloud-team-project/actions/runs/47338524304). История запусков: [Actions](https://github.com/DaniellFierro/cloud-team-project/actions).

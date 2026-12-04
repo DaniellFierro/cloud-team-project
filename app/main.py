@@ -39,7 +39,7 @@ def home():
         f"<title>{title}</title><h1>{title}</h1>"
         "<p>Доступные API: <a href='/api/services'>/api/services</a>, "
         "<a href='/health'>/health</a>, <a href='/version'>/version</a>.</p>"
-        "<p>Version 1.0</p></html>"
+        "<p>Версия интерфейса 1.1</p></html>"
     )
 
 
