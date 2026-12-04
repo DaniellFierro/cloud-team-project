@@ -11,7 +11,7 @@ Windows → NAT VirtualBox → Ubuntu:8080 → Docker Engine → контейн�
 Dockerfile основан на предоставленном учебном проекте: python:3.12-slim,
 /opt/cloud-app, пользователь appuser с UID 10001, установка requirements.txt,
 копирование app/ и запуск python -m app.main. Добавлены HOST, PORT и HEALTHCHECK.
-Текущий requirements.txt не требует сетевой установки пакетов.
+На этапе сборки pip устанавливает Flask из requirements.txt.
 Тег базового образа изменяемый; точный digest фактической сборки сохраняется в
 журнале лабораторной работы. Для строгого повторения используйте FROM с digest.
 

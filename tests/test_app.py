@@ -1,11 +1,12 @@
 """Автоматическая проверка HTTP-маршрутов без сторонних пакетов."""
 import json
+import os
 import threading
 import unittest
-import os
 from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
+
 from app.main import make_server
 
 
@@ -28,6 +29,11 @@ class AppTests(unittest.TestCase):
             self.assertEqual(200, r.status)
             self.assertEqual("ok", json.load(r)["status"])
 
+    def test_version(self):
+        with urlopen(self.base + "/version") as r:
+            self.assertEqual(200, r.status)
+            self.assertEqual("1.0", json.load(r)["version"])
+
     def test_catalog(self):
         with urlopen(self.base + "/api/services") as r:
             models = {item["model"] for item in json.load(r)["services"]}
@@ -48,13 +54,15 @@ class AppTests(unittest.TestCase):
             self.assertEqual("ok", json.load(r)["status"])
 
     def test_html_escape_and_headers(self):
-        with patch.dict(os.environ, {"APP_TITLE": "<script>alert('x')</script>"}):
-            with urlopen(self.base + "/", timeout=5) as r:
-                body = r.read()
-                self.assertNotIn(b"<script>", body)
-                self.assertIn(b"&lt;script&gt;", body)
-                self.assertEqual("nosniff", r.headers["X-Content-Type-Options"])
-                self.assertEqual(len(body), int(r.headers["Content-Length"]))
+        with (
+            patch.dict(os.environ, {"APP_TITLE": "<script>alert('x')</script>"}),
+            urlopen(self.base + "/", timeout=5) as r,
+        ):
+            body = r.read()
+            self.assertNotIn(b"<script>", body)
+            self.assertIn(b"&lt;script&gt;", body)
+            self.assertEqual("nosniff", r.headers["X-Content-Type-Options"])
+            self.assertEqual(len(body), int(r.headers["Content-Length"]))
 
 
 if __name__ == "__main__":

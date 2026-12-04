@@ -17,11 +17,11 @@ cd ~
 git clone https://github.com/DaniellFierro/cloud-team-project.git
 cd cloud-team-project
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index -r requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Внешних пакетов Python нет; `--no-index` достаточен для текущего requirements.txt.
+Flask устанавливается из requirements.txt.
 Если зависимости будут добавлены, измените инструкцию установки вместе с ними.
 Точка запуска: `.venv/bin/python -m app.main`.
 
