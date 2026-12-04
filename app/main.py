@@ -16,7 +16,7 @@ def add_headers(response):
     return response
 
 
-@app.get("/health-disabled-lab12")
+@app.get("/health")
 def health():
     return jsonify(status="ok")
 
