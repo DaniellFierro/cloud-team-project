@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /opt/cloud-app
 RUN useradd --create-home --uid 10001 appuser
 COPY requirements.txt ./
-RUN python -m pip install --no-index --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY --chown=appuser:appuser app/ ./app/
 USER appuser
 EXPOSE 5000
